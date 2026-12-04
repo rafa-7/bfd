@@ -4,6 +4,7 @@ Cada produto tem um preço e uma quantidade em estoque.
 Um pedido de um cliente é composto de 
 itens, onde cada item especifica o produto que o cliente deseja e a respectiva quantidade. 
 Esse pedido pode ser pago em dinheiro, cheque ou cartão."*/
+
 interface estoqueItem {
   nomeItem: string
   qtdItem: number
@@ -16,8 +17,46 @@ const item: estoqueItem[] = [
   {nomeItem: "tomate", qtdItem: 3, precoItem: 3},
 ]
 
+class Produto 
+{
+    id: number = 0;
+    nome: string;
+    quantia: number;
+    preco: number;
+
+    constructor (nome: string, quantia: number, preco: number, id: number)
+    {
+        this.nome = nome;
+        this.quantia = quantia;
+        this.preco = preco;
+        this.id = id + 1;
+    }
+
+    getNome(): typeof this.nome { return this.nome; }
+
+    getQuantia(): typeof this.quantia { return this.quantia; }
+
+    getPreco(): typeof this.preco { return this.preco; }
+}
+
+class Cliente 
+{
+    static id: number = 1;
+    readonly currentId: number;
+    nome: string;
+
+    constructor (nome: string)
+    {
+        this.nome = nome;
+        this.currentId = Cliente.id++;
+    }
+
+    getNome(): void { console.log(`[NOME] ${this.nome}`); }
+
+    getId(): void { console.log(`[ID] ${this.currentId}`); }
+}
 class pedidoCliente {
-  nomeCliente: string
+  nomeCliente: Cliente["nome"];
   numPedido: number
 
   constructor (nomeCliente: string) {
@@ -56,11 +95,9 @@ class pedidoCliente {
         console.log(`[ERRO] Quantidade inválida, o estoque tem somente ${itemEncontrado.qtdItem} unidades`)
       }
   }
-
-  metodoPagamento(metodo: string){}
   
 }
 
 //----- Testes -----\\
 
-pedidoCliente.fazerPedido ("maca", 5)
+const cliente1 = new Cliente("Rafael");
